@@ -6,3 +6,8 @@ details, .q { background: white; border: 1px solid #cfe0dc; border-radius: 8px; 
 summary { cursor: pointer; font-weight: 600; }
 button { margin-right: 8px; padding: 8px 20px; border: 0; border-radius: 6px; background: #f2b134; cursor: pointer; }
 button.picked { background: #0f5c52; color: white; }
+nav { display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 24px; background: white; }
+nav a { color: #0f5c52; text-decoration: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.cards a { background: white; border: 1px solid #cfe0dc; border-top: 5px solid #f2b134; border-radius: 8px; padding: 18px; color: #12302c; text-decoration: none; }
+#score { font-size: 28px; }
