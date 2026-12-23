@@ -1,0 +1,7 @@
+[
+  {"name": "PMJJBY (life cover)", "min": 18, "max": 50, "goal": "life", "info": "₹2 lakh life cover for ₹436 a year. Needs a bank account.", "link": "https://jansuraksha.gov.in"},
+  {"name": "PMSBY (accident cover)", "min": 18, "max": 70, "goal": "accident", "info": "Accident cover for ₹20 a year. Needs a bank account.", "link": "https://jansuraksha.gov.in"},
+  {"name": "Atal Pension Yojana", "min": 18, "max": 40, "goal": "retirement", "noTaxpayer": true, "info": "Pension of ₹1,000 to ₹5,000 a month after 60.", "link": "https://npstrust.org.in"},
+  {"name": "National Pension System", "min": 18, "max": 70, "goal": "retirement", "info": "Market-linked retirement savings. Returns are not guaranteed.", "link": "https://npstrust.org.in"},
+  {"name": "Ayushman Bharat PM-JAY", "min": 0, "max": 120, "goal": "health", "info": "Health cover for eligible families and people aged 70+. Check your eligibility.", "link": "https://nha.gov.in"}
+]

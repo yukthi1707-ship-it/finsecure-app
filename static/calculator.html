@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retirement calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>input { width: 100%; }</style>
+</head>
+<body>
+  <header><h1>Retirement calculator</h1><p><a href="/" style="color:white">Back to home</a></p></header>
+  <main>
+    <div id="sliders"></div>
+    <div class="q"><strong id="result"></strong></div>
+    <canvas id="chart"></canvas>
+    <p>Amounts are in today's money. Returns are assumptions, not guarantees.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const fields = [
+      ["age", "Current age", 18, 45, 1, 22],
+      ["retire", "Retirement age", 50, 70, 1, 60],
+      ["saving", "Monthly saving (₹)", 500, 50000, 500, 5000],
+      ["ret", "Expected yearly return (%)", 4, 14, 0.5, 10],
+      ["inf", "Inflation (%)", 3, 9, 0.5, 6],
+      ["target", "Target amount (₹ lakh)", 10, 500, 10, 100]
+    ];
+    fields.forEach(([id, label, min, max, step, value]) => {
+      sliders.innerHTML += `<label>${label}: <b id="${id}Text">${value}</b>
+        <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+    });
+
+    const chart = new Chart(document.getElementById("chart"), {
+      type: "line",
+      data: { labels: [], datasets: [{ label: "Savings (₹ lakh)", data: [], borderColor: "#0f5c52" }] }
+    });
+
+    function update() {
+      const v = {};
+      fields.forEach(([id]) => {
+        v[id] = Number(document.getElementById(id).value);
+        document.getElementById(id + "Text").textContent = v[id];
+      });
+      const i = Math.pow((1 + v.ret / 100) / (1 + v.inf / 100), 1 / 12) - 1;
+      const factor = n => i === 0 ? n : (Math.pow(1 + i, n) - 1) / i;
+      const years = v.retire - v.age;
+      const total = v.saving * factor(years * 12) / 100000;
+      const extra = v.target * 100000 / factor(years * 12) - v.saving;
+
+      result.textContent = `You may have ₹${total.toFixed(1)} lakh. ` +
+        (extra > 0 ? `Shortfall: save ₹${Math.ceil(extra)} more each month.` : "You're on track!");
+
+      chart.data.labels = [];
+      chart.data.datasets[0].data = [];
+      for (let y = 0; y <= years; y++) {
+        chart.data.labels.push(v.age + y);
+        chart.data.datasets[0].data.push(v.saving * factor(y * 12) / 100000);
+      }
+      chart.update();
+    }
+    sliders.oninput = update;
+    update();
+  </script>
+</body>
+</html>

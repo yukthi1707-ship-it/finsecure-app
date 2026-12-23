@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy simplifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Policy simplifier</h1><p><a href="/" style="color:white">Back to home</a></p></header>
+  <main>
+    <p>Paste a policy clause. Don't include personal details.</p>
+    <textarea id="clause" rows="8" style="width:100%"></textarea>
+    <button id="go">Simplify</button>
+    <div class="q" id="output" style="white-space:pre-wrap"></div>
+    <p>AI can make mistakes. Check your policy document.</p>
+  </main>
+  <script>
+    const box = document.getElementById("output");
+    document.getElementById("go").onclick = async () => {
+      box.textContent = "Working...";
+      const response = await fetch("/simplify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: document.getElementById("clause").value })
+      });
+      box.textContent = (await response.json()).result.replaceAll("**", "");
+    };
+  </script>
+</body>
+</html>

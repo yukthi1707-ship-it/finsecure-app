@@ -1,0 +1,8 @@
+body { margin: 0; font-family: "Segoe UI", sans-serif; background: #f3f7f6; color: #12302c; line-height: 1.6; }
+header { background: #0f5c52; color: white; padding: 48px 24px; }
+header h1, header p, main { max-width: 720px; margin-left: auto; margin-right: auto; }
+main { padding: 16px 24px; }
+details, .q { background: white; border: 1px solid #cfe0dc; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+button { margin-right: 8px; padding: 8px 20px; border: 0; border-radius: 6px; background: #f2b134; cursor: pointer; }
+button.picked { background: #0f5c52; color: white; }

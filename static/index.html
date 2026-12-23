@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinSecure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Demystifying Your Financial Future</h1>
+    <p>Learn about insurance and pension schemes.</p>
+  </header>
+  <main>
+    <p><a href="calculator.html">Open the retirement calculator</a></p>
+    <p><a href="finder.html">Find a scheme</a></p>
+    <h2>Quick guides</h2>
+    <details>
+      <summary>What is an annuity?</summary>
+      <p>You pay money to an insurer, and it pays you a regular income, often after you retire.</p>
+    </details>
+    <details>
+      <summary>3 signs of an insurance scam</summary>
+      <p>Pressure to act immediately, requests for your OTP or PIN, and promises of unusually high returns.</p>
+    </details>
+
+    <h2>Can you spot the scam?</h2>
+    <div class="q" data-answer="Scam">
+      <p>"Your pension will stop today. Share your OTP to continue."</p>
+    </div>
+    <div class="q" data-answer="Scam">
+      <p>"Pay ₹999 now to release your ₹5 lakh policy bonus."</p>
+    </div>
+    <div class="q" data-answer="Safe">
+      <p>"Your premium is due next week. Check it in your insurer's official app."</p>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll(".q").forEach(q => {
+      const result = document.createElement("strong");
+      ["Scam", "Safe"].forEach(choice => {
+        const button = document.createElement("button");
+        button.textContent = choice;
+        button.onclick = () => {
+            q.querySelectorAll("button").forEach(b => b.classList.remove("picked"));
+          button.classList.add("picked");
+          result.textContent = choice === q.dataset.answer ? " Correct!" : " Not quite, try again.";
+        };
+        q.appendChild(button);
+      });
+      q.appendChild(result);
+    });
+  </script>
+</body>
+</html>

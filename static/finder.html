@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheme finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Scheme finder</h1><p><a href="/" style="color:white">Back to home</a></p></header>
+  <main>
+    <p>Your age: <input type="number" id="age" value="22"></p>
+    <p>Your goal:
+      <select id="goal">
+        <option value="retirement">Retirement</option>
+        <option value="health">Health</option>
+        <option value="life">Life cover</option>
+        <option value="accident">Accident cover</option>
+      </select></p>
+    <p>Do you pay income tax?
+      <select id="tax"><option>No</option><option>Yes</option></select></p>
+    <button id="find">Find schemes</button>
+    <div id="results"></div>
+    <p>Confirm the latest rules on the official site before applying.</p>
+  </main>
+  <script>
+    document.getElementById("find").onclick = async () => {
+      const schemes = await (await fetch("schemes.json")).json();
+      const a = Number(age.value);
+      const matches = schemes.filter(s => s.goal === goal.value && a >= s.min && a <= s.max
+        && !(s.noTaxpayer && tax.value === "Yes"));
+      results.innerHTML = matches.map(s =>
+        `<div class="q"><h3>${s.name}</h3><p>${s.info}</p><a href="${s.link}" target="_blank">Official site</a></div>`
+      ).join("") || "<p>No matching scheme in this list.</p>";
+    };
+  </script>
+</body>
+</html>
