@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify
 from google import genai
+from google.genai import types
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 
@@ -12,11 +13,12 @@ def simplify():
     text = request.json.get("text", "")[:4000]
     if not text.strip():
         return jsonify(result="Paste a clause first.")
-    prompt = ("Explain this insurance clause in plain English as 3 bullets: "
+    prompt = ("Explain this insurance clause in plain English as 3 short bullets: "
               "what it means, the catch, what to ask the insurer. "
               "Do not invent amounts or terms.\n\n" + text)
-    client = genai.Client()
-    for model in ["gemini-3.5-flash", "gemini-4-hydrogen"]:
+    client = genai.Client(http_options=types.HttpOptions(
+        timeout=12000, retry_options=types.HttpRetryOptions(attempts=1)))
+    for model in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
         try:
             reply = client.models.generate_content(model=model, contents=prompt)
             return jsonify(result=reply.text.replace("**", ""))
