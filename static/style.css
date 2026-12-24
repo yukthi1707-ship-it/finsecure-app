@@ -1,7 +1,7 @@
 :root {
-  --main: #2d2a6e;      /* header and links */
-  --accent: #7c4dff;    /* buttons and card tops */
-  --page: #f5f3ff;      /* page background */
+    --main: #1f4d3a;
+  --accent: #d9770a;
+  --page: #fff8e7;      /* page background */
 }
 body { margin: 0; font-family: "Segoe UI", sans-serif; background: var(--page); color: #1d1b36; line-height: 1.6; }
 header { background-color: var(--main); background-image: radial-gradient(rgba(255,255,255,.18) 2px, transparent 2px); background-size: 22px 22px; color: white; padding: 48px 24px; }
