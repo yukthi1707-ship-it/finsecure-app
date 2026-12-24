@@ -16,3 +16,8 @@ button.picked { background: var(--main); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .cards a { background: white; border: 1px solid #ddd6fe; border-top: 6px solid var(--accent); border-radius: 16px; padding: 18px; color: #1d1b36; text-decoration: none; }
 #score { font-size: 28px; color: var(--accent); }
+.row button { background: white; color: #1d1b36; border: 2px solid white; }
+.row button.picked { font-weight: 700; box-shadow: 0 0 0 3px white; }
+.row button.picked:nth-child(1) { background: #5ccf7a; }
+.row button.picked:nth-child(2) { background: #e6d85c; }
+.row button.picked:nth-child(3) { background: #e5484d; color: white; }
